@@ -11,6 +11,6 @@ public class Ysort : MonoBehaviour
     void LateUpdate()
     {
         if (spriteRenderer == null) return;
-        spriteRenderer.sortingOrder = -(int)(transform.position.y * 100);
+        spriteRenderer.sortingOrder = -(int)(spriteRenderer.bounds.min.y * 100);
     }
 }
