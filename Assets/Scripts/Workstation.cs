@@ -54,7 +54,18 @@ public class Workstation : MonoBehaviour, IInteractable
 
     private void HandleSingleSlotInput(ItemSO item, Player player)
     {
-        if (item is not IngredientSO ingredient) return;
+        if (item is not IngredientSO ingredient)
+        {
+            player.Pickup(item);
+            return;
+        }
+
+        // Chopping board only accepts apples
+        if (Type == WorkStationType.ChoppingBoard && ingredient.name != "Apple")
+        {
+            player.Pickup(item);
+            return;
+        }
 
         SetDisplayedItem(ingredient);
 
