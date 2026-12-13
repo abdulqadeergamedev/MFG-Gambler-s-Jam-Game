@@ -8,7 +8,7 @@ public class giveorder : MonoBehaviour
     public Text orderText;
 
     public GameObject player;
-    public pickorder pickorder;
+   public pickorder orderPicker;
 
     public bool shouldgiveorder = false;
 
@@ -22,19 +22,20 @@ public class giveorder : MonoBehaviour
 
     public void GiveOrder()
     {
-        if (pickorder.selectedorder != null)
+        if (orderPicker.selectedorder != null)
         {
             StringBuilder orderDisplay = new StringBuilder();
 
             orderDisplay.AppendLine("Customer Order:");
-
-            for (int i = 0; i < pickorder.selectedorder.Length; i++)
+            int i = 0;
+            foreach (IngredientSO ingredient in orderPicker.currentRecipe.RequiredIngredients)
             {
-                GameObject ingredient = pickorder.selectedorder[i];
-
+                
                 orderDisplay.AppendLine(
                     (i + 1) + ". " + ingredient.name
                 );
+
+                i++;
             }
 
             orderText.text = orderDisplay.ToString();
