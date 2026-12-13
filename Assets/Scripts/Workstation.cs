@@ -20,10 +20,8 @@ public class Workstation : MonoBehaviour, IInteractable
     [Header("Feedback")]
     public UnityEvent<string> OnInvalidAction;
 
-    // Holds a single item on normal stations, OR the finished brewed potion on a Cauldron
     public ItemSO CurrentItem { get; private set; }
 
-    // Used only when Type == WorkStationType.Cauldron to collect ingredients before brewing
     private readonly List<IngredientSO> _cauldronIngredients = new List<IngredientSO>();
     private PotionRecipeSO _activeRecipe;
     private float _timer;
@@ -38,7 +36,6 @@ public class Workstation : MonoBehaviour, IInteractable
     {
         if (player == null) return;
 
-        // If a finished item/ingredient is sitting ready to be picked up, give it to the player
         if (CurrentItem != null)
         {
             if (player.Pickup(CurrentItem))
@@ -48,10 +45,8 @@ public class Workstation : MonoBehaviour, IInteractable
             return;
         }
 
-        // Make sure the player is actually holding something
         if (player.HoldingItem == null) return;
 
-        // Block non-choppable items from being placed on a ChoppingBoard
         if (Type == WorkStationType.ChoppingBoard)
         {
             if (player.HoldingItem is not IngredientSO ingredient ||
@@ -63,7 +58,6 @@ public class Workstation : MonoBehaviour, IInteractable
             }
         }
 
-        // Otherwise, try to take an item from the player
         if (!player.Drop(this, out ItemSO droppedItem) || droppedItem == null) return;
 
         if (Type == WorkStationType.Cauldron)
@@ -97,7 +91,6 @@ public class Workstation : MonoBehaviour, IInteractable
 
     private void HandleCauldronInput(ItemSO item, Player player)
     {
-        // Don't accept new ingredients while a brew timer is already running
         if (_timer > 0f)
         {
             player.Pickup(item);
@@ -112,11 +105,9 @@ public class Workstation : MonoBehaviour, IInteractable
 
         _cauldronIngredients.Add(ingredient);
 
-        // Update the ingredient display
         if (cauldronDisplay != null)
             cauldronDisplay.RefreshDisplay();
 
-        // Check if current ingredients match a recipe
         PotionRecipeSO matchedRecipe = FindMatchingRecipe(_cauldronIngredients);
         if (matchedRecipe != null)
         {
@@ -147,7 +138,6 @@ public class Workstation : MonoBehaviour, IInteractable
             if (recipe == null || recipe.RequiredIngredients == null) continue;
             if (recipe.RequiredIngredients.Count != currentIngredients.Count) continue;
 
-            // Copy list so we can match ingredients regardless of drop order
             List<IngredientSO> remaining = new List<IngredientSO>(recipe.RequiredIngredients);
             bool allMatched = true;
 
@@ -189,7 +179,6 @@ public class Workstation : MonoBehaviour, IInteractable
             {
                 _cauldronIngredients.Clear();
 
-                // Refresh display after brewing
                 if (cauldronDisplay != null)
                     cauldronDisplay.RefreshDisplay();
 
