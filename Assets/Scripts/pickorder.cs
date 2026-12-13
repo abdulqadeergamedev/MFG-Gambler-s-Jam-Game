@@ -1,16 +1,18 @@
 
 using UnityEngine;
 using System.Collections.Generic;
-
 public class pickorder : MonoBehaviour
 {
     public List<GameObject> orderComponents;
 
-    public int componentnumer = 3;
+
+    public int componentnumer = 1;
     public GameObject player;
-    public int ordersmax = 12;
+    public int ordersmax = 5;
     public bool allowcustomerorder = false; 
-    public GameObject[] selectedorder;
+    public PotionRecipeSO selectedorder;
+public PotionRecipeSO[] availableRecipes;
+public PotionRecipeSO currentRecipe;
 
     public int ordernumber = 0;
 
@@ -26,14 +28,7 @@ public class pickorder : MonoBehaviour
     {
         if (player != null && ordernumber < ordersmax)
         {
-            GameObject[] selectedOrder = GenerateOrder();
-
-
-            if (selectedOrder.Length == 0)
-            {
-                Debug.Log("Not enough components available.");
-                return;
-            }
+            PotionRecipeSO selectedOrder = GenerateOrder();
 
             // player.GetComponent<Player>().currentOrder = selectedOrder;
 
@@ -51,27 +46,16 @@ public class pickorder : MonoBehaviour
         }
     }
 
-    private GameObject[] GenerateOrder()
+    private PotionRecipeSO GenerateOrder()
     {
-        List<GameObject> availableComponents =
-            new List<GameObject>(orderComponents);
 
-        if (availableComponents.Count < componentnumer)
+        if (availableRecipes == null || availableRecipes.Length == 0)
         {
-            return new GameObject[0];
+            return null;
         }
 
-        GameObject[] order = new GameObject[componentnumer];
+        int randomIndex = Random.Range(0, availableRecipes.Length);
 
-        for (int i = 0; i < componentnumer; i++)
-        {
-            int randomIndex = Random.Range(0, availableComponents.Count);
-
-            order[i] = availableComponents[randomIndex];
-
-            availableComponents.RemoveAt(randomIndex);
-        }
-
-        return order;
+        return availableRecipes[randomIndex];
     }
 }
