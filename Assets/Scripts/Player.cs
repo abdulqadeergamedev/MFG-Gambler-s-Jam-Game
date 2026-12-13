@@ -25,6 +25,7 @@ public class Player : MonoBehaviour
     
     private Rigidbody2D _rigidbody;
     private Vector2 _moveInput;
+    private IInteractable nearbyInteractable;
     
     private void Awake()
     {
@@ -36,6 +37,11 @@ public class Player : MonoBehaviour
     {
         _moveInput = ReadInput();
         UpdateSpriteDirection();
+
+        if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame && nearbyInteractable != null)
+        {
+            nearbyInteractable.Interact(this);
+        }
     }
 
     private void FixedUpdate()
@@ -68,11 +74,20 @@ public class Player : MonoBehaviour
     
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        // Debug.Log("the player collided with: " + collision.gameObject.name);
         if (collision.gameObject.TryGetComponent(out IInteractable interactable))
         {
-            // Debug.Log("interactable!!");
-            interactable.Interact(this);
+            nearbyInteractable = interactable;
+        }
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.TryGetComponent(out IInteractable interactable))
+        {
+            if (nearbyInteractable == interactable)
+            {
+                nearbyInteractable = null;
+            }
         }
     }
     
