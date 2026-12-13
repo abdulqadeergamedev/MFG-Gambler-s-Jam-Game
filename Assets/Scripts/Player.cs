@@ -52,21 +52,26 @@ public class Player : MonoBehaviour
         if (_moveInput.x < 0 && leftSprite != null)
         {
             spriteRenderer.sprite = leftSprite;
+            if (itemHolder != null) itemHolder.gameObject.SetActive(true);
         }
         else if (_moveInput.x > 0 && rightSprite != null)
         {
             spriteRenderer.sprite = rightSprite;
+            if (itemHolder != null) itemHolder.gameObject.SetActive(true);
         }
         else if (_moveInput.y > 0 && backSprite != null)
         {
             spriteRenderer.sprite = backSprite;
+            if (itemHolder != null) itemHolder.gameObject.SetActive(false);
         }
     }
     
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        // Debug.Log("the player collided with: " + collision.gameObject.name);
         if (collision.gameObject.TryGetComponent(out IInteractable interactable))
         {
+            // Debug.Log("interactable!!");
             interactable.Interact(this);
         }
     }
