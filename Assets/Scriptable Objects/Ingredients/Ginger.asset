@@ -15,5 +15,5 @@ MonoBehaviour:
   Name: Ginger
   Icon: {fileID: 21300000, guid: c69c153abfca1ee4d9a19ce613eb4834, type: 3}
   Prefab: {fileID: 2350221665131553746, guid: 8a56311309e8c78408075842b16cb4e7, type: 3}
+  NextStateProcess: 1
   NextState: {fileID: 11400000, guid: bd0ffefa7661fc14bb5915ebfe2e29e8, type: 2}
-  ProcessType: 1
