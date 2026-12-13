@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Workstation : MonoBehaviour, IInteractable
 {
@@ -10,6 +11,8 @@ public class Workstation : MonoBehaviour, IInteractable
     [Header("Station Config")]
     public WorkStationType Type;
     public float ProcessDuration = 2f;
+    [Header("Feedback")]
+    public UnityEvent<string> OnInvalidAction;
 
     // Holds a single item on normal stations, OR the finished brewed potion on a Cauldron
     public ItemSO CurrentItem { get; private set; }
@@ -25,7 +28,7 @@ public class Workstation : MonoBehaviour, IInteractable
         ingredient.NextState != null &&
         ingredient.ProcessType == Type;
 
-    public void Interact(Player player)
+public void Interact(Player player)
     {
         if (player == null) return;
 
@@ -39,6 +42,21 @@ public class Workstation : MonoBehaviour, IInteractable
             return;
         }
 
+        // make sure the player is actually holding something
+        if (player.HoldingItem == null) return;
+
+        // block non-choppable items from being placed on a ChoppingBoard
+        if (Type == WorkStationType.ChoppingBoard)
+        {
+            if (player.HoldingItem is not IngredientSO ingredient ||
+                ingredient.ProcessType != WorkStationType.ChoppingBoard ||
+                ingredient.NextState == null)
+            {
+                ShowError("This ingredient can't be chopped!");
+                return;
+            }
+        }
+
         // otherwise, try to take an item from the player
         if (!player.Drop(this, out ItemSO droppedItem) || droppedItem == null) return;
 
@@ -50,6 +68,12 @@ public class Workstation : MonoBehaviour, IInteractable
         {
             HandleSingleSlotInput(droppedItem, player);
         }
+    }
+
+    private void ShowError(string message)
+    {
+        Debug.LogWarning(message);
+        OnInvalidAction?.Invoke(message);
     }
 
     private void HandleSingleSlotInput(ItemSO item, Player player)
