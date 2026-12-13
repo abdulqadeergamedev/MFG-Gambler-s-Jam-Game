@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: sliced eyeball
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   Name: 
-  Icon: {fileID: 0}
-  Prefab: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 5bc0fb709130f154493cafacb951f578, type: 3}
+  Prefab: {fileID: 1379794136504622398, guid: e696acec38439d64893ae1dfd5f5f426, type: 3}
   NextState: {fileID: 0}
   ProcessType: 0

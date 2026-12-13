@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: sliced ginger
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   Name: 
-  Icon: {fileID: 0}
-  Prefab: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 658b6a0a40766d64db9243441878fa29, type: 3}
+  Prefab: {fileID: 158355016719833755, guid: 85f84719fc7f7424d9a6b1af4b792a75, type: 3}
   NextState: {fileID: 0}
   ProcessType: 0
