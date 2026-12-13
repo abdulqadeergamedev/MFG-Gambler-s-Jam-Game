@@ -364,7 +364,7 @@ GameObject:
   - component: {fileID: 229576479}
   - component: {fileID: 229576480}
   m_Layer: 0
-  m_Name: Stoves
+  m_Name: Cauldrons
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -446,7 +446,7 @@ PrefabInstance:
     - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: 'StoredItems.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: 0f82a4794b43a7445a7f5135b2ae562e, type: 2}
+      objectReference: {fileID: 11400000, guid: 445c565629943a94cb71b240c5748920, type: 2}
     - target: {fileID: 4439870239531520565, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -738,7 +738,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2189673551844746398, guid: 7a4d86a4aa08c804b915ceec42486409, type: 3}
       propertyPath: m_Name
-      value: Stove (2)
+      value: Cauldron
       objectReference: {fileID: 0}
     - target: {fileID: 6760010219511003357, guid: 7a4d86a4aa08c804b915ceec42486409, type: 3}
       propertyPath: m_LocalPosition.x
@@ -843,7 +843,7 @@ Transform:
   m_GameObject: {fileID: 418245719}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.82, y: -2.48, z: 0}
+  m_LocalPosition: {x: -2.2, y: -2.48, z: 0}
   m_LocalScale: {x: 1.2315, y: 1.375, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1324,84 +1324,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!1 &427986333
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 427986335}
-  - component: {fileID: 427986334}
-  m_Layer: 0
-  m_Name: camera bounds
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!61 &427986334
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 427986333}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: -0.6789535, y: 1.1445227}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 8.850003, y: 5.5134287}
-  m_EdgeRadius: 0
---- !u!4 &427986335
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 427986333}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.82677, y: -0.88234, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &481165003 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7428286931884690035, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
@@ -1523,7 +1445,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2189673551844746398, guid: 7a4d86a4aa08c804b915ceec42486409, type: 3}
       propertyPath: m_Name
-      value: Stove (1)
+      value: Cauldron
       objectReference: {fileID: 0}
     - target: {fileID: 6760010219511003357, guid: 7a4d86a4aa08c804b915ceec42486409, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1581,7 +1503,6 @@ GameObject:
   - component: {fileID: 739180124}
   - component: {fileID: 739180123}
   - component: {fileID: 739180122}
-  - component: {fileID: 739180125}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -1647,7 +1568,7 @@ MonoBehaviour:
     FieldOfView: 60
     OrthographicSize: 1.8
     NearClipPlane: 0.3
-    FarClipPlane: 1000
+    FarClipPlane: 15
     Dutch: 0
     ModeOverride: 0
     PhysicalProperties:
@@ -1678,26 +1599,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &739180125
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 739180121}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
-  BoundingShape2D: {fileID: 427986334}
-  Damping: 0.5
-  SlowingDistance: 5
-  OversizeWindow:
-    Enabled: 0
-    MaxWindowSize: 0
-    Padding: 0
-  m_LegacyMaxWindowSize: -2
 --- !u!4 &740508432 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7428286931884690035, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
@@ -1713,8 +1614,12 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: StoredItems.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: 'StoredItems.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d86ada7eb13705a46a40d90ead120069, type: 2}
     - target: {fileID: 4439870239531520565, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1786,8 +1691,12 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: StoredItems.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: 'StoredItems.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 870122040208beb49a5350329a8b1b6d, type: 2}
     - target: {fileID: 4439870239531520565, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -1921,8 +1830,12 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: StoredItems.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: 'StoredItems.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 07aa71854e0b67c40936943f7e0e0bd4, type: 2}
     - target: {fileID: 4439870239531520565, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -2327,8 +2240,12 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: StoredItems.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: 'StoredItems.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a112405d41b1f0548817a18dcb2ba27f, type: 2}
     - target: {fileID: 4439870239531520565, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -2468,8 +2385,12 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: StoredItems.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: 'StoredItems.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 60f13b73bed64334db4986e2133b6439, type: 2}
     - target: {fileID: 4439870239531520565, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -2640,10 +2561,15 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 1000
+  far clip plane: 15
   field of view: 60
+<<<<<<< HEAD
   orthographic: 1
   orthographic size: 1.8
+=======
+  orthographic: 0
+  orthographic size: 4
+>>>>>>> 26b6e91f43b88977005052aeb29004c401114f3f
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -2668,7 +2594,11 @@ Transform:
   m_GameObject: {fileID: 2070940893}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+<<<<<<< HEAD
   m_LocalPosition: {x: 0.29683995, y: 0.0000027418137, z: -10}
+=======
+  m_LocalPosition: {x: 0, y: 0, z: -10}
+>>>>>>> 26b6e91f43b88977005052aeb29004c401114f3f
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2716,8 +2646,12 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: StoredItems.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: 'StoredItems.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: e17b2602155827f4b96b4f06c0d75c8e, type: 2}
     - target: {fileID: 4439870239531520565, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -2923,7 +2857,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2189673551844746398, guid: 7a4d86a4aa08c804b915ceec42486409, type: 3}
       propertyPath: m_Name
-      value: Stove
+      value: Cauldron
       objectReference: {fileID: 0}
     - target: {fileID: 6760010219511003357, guid: 7a4d86a4aa08c804b915ceec42486409, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2980,8 +2914,12 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: StoredItems.Array.size
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2725027947253652367, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: 'StoredItems.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: a890b4cc80eaa0042bc168525bb21eae, type: 2}
     - target: {fileID: 5044825088352941339, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_Name
       value: Storage
@@ -3040,5 +2978,4 @@ SceneRoots:
   - {fileID: 141531238}
   - {fileID: 1285793391}
   - {fileID: 529112254}
-  - {fileID: 427986335}
   - {fileID: 1630478503}
