@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Invisibilty Potion
   m_EditorClassIdentifier: Assembly-CSharp::PotionSO
   Name: Invisibilty Potion
-  Icon: {fileID: 0}
-  Prefab: {fileID: 0}
+  Icon: {fileID: 21300000, guid: 27e4680c07d311a478b06074798982ff, type: 3}
+  Prefab: {fileID: 3965282857090852586, guid: 94fb2bf72c4c7514ebab107d3c10eabb, type: 3}

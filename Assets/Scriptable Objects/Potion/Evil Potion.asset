@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Evil Potion
   m_EditorClassIdentifier: Assembly-CSharp::PotionSO
   Name: Evil Potion
-  Icon: {fileID: -3670924675031685130, guid: 68ecc757e746e854a9fafc5bc3fb51c8, type: 3}
-  Prefab: {fileID: 0}
+  Icon: {fileID: 21300000, guid: fe8b57acecc7f824abdf953a94fc49c6, type: 3}
+  Prefab: {fileID: 180660195731566115, guid: 299eb9fa01b5ee341a32e37b766fbc5f, type: 3}
