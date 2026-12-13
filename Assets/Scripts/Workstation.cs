@@ -155,7 +155,8 @@ public class Workstation : MonoBehaviour, IInteractable
 
         if (item != null && item.Prefab != null && itemHolder != null)
         {
-            Instantiate(item.Prefab, itemHolder, false);
+            GameObject spawnedItem = Instantiate(item.Prefab, itemHolder, false);
+            spawnedItem.transform.localPosition = Vector3.zero;
         }
     }
 

@@ -102,7 +102,8 @@ public class Player : MonoBehaviour
 
         HoldingItem = item;
 
-        Instantiate(item.Prefab, itemHolder, false);
+        GameObject spawnedItem = Instantiate(item.Prefab, itemHolder, false);
+        spawnedItem.transform.localPosition = Vector3.zero;
 
         return true;
     }
