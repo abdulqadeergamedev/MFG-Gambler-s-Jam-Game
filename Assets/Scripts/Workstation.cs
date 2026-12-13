@@ -11,6 +11,7 @@ public class Workstation : MonoBehaviour, IInteractable
     [Header("Station Config")]
     public WorkStationType Type;
     public float ProcessDuration = 2f;
+
     [Header("Feedback")]
     public UnityEvent<string> OnInvalidAction;
 
@@ -28,7 +29,7 @@ public class Workstation : MonoBehaviour, IInteractable
         ingredient.NextState != null &&
         ingredient.NextStateProcess == Type;
 
-public void Interact(Player player)
+    public void Interact(Player player)
     {
         if (player == null) return;
 
@@ -49,7 +50,7 @@ public void Interact(Player player)
         if (Type == WorkStationType.ChoppingBoard)
         {
             if (player.HoldingItem is not IngredientSO ingredient ||
-                ingredient.ProcessType != WorkStationType.ChoppingBoard ||
+                ingredient.NextStateProcess != WorkStationType.ChoppingBoard ||
                 ingredient.NextState == null)
             {
                 ShowError("This ingredient can't be chopped!");
