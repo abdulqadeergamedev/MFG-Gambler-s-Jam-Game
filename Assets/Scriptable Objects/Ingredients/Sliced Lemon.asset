@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1de8c17de013af7429fc0f473e7e954f, type: 3}
-  m_Name: Lemon (ISO)
+  m_Name: Sliced Lemon
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
-  Name: 
-  Icon: {fileID: 0}
-  Prefab: {fileID: 4627846697130651107, guid: 6724b5ac27f529d429e7f1b9cee0355e, type: 3}
+  Name: Sliced Lemon
+  Icon: {fileID: 3767446706215961781, guid: 68ecc757e746e854a9fafc5bc3fb51c8, type: 3}
+  Prefab: {fileID: 4627846697130651107, guid: 2f5784c9349b1884cb62d14e59e1771f, type: 3}
   NextState: {fileID: 0}
   ProcessType: 0

@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fc5946b5c3984324baa95c0fde4c2025, type: 3}
+  m_Script: {fileID: 11500000, guid: 1de8c17de013af7429fc0f473e7e954f, type: 3}
   m_Name: Sliced Apple
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   Name: Sliced Apple

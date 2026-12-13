@@ -69,6 +69,11 @@ public class Player : MonoBehaviour
         {
             spriteRenderer.sprite = backSprite;
             if (itemHolder != null) itemHolder.gameObject.SetActive(false);
+        }    
+        else if (_moveInput.y < 0 && leftSprite != null)
+        {
+            spriteRenderer.sprite = leftSprite;
+            if (itemHolder != null) itemHolder.gameObject.SetActive(true);
         }
     }
     
@@ -90,30 +95,13 @@ public class Player : MonoBehaviour
             }
         }
     }
-    
-    public void TakeDamage(float damage)
-    {
-        _currentHealth -= damage;
-
-        if (_currentHealth <= 0)
-        {
-            OnDeath?.Invoke();
-            _isDead = true;
-        }
-    }
 
     public bool Pickup(ItemSO item)
     {
-        Debug.Log("Already holding: " + HoldingItem);
-        Debug.Log("Item received: " + item);
-
         if (HoldingItem != null || item == null) return false;
 
         HoldingItem = item;
 
-        Debug.Log("Prefab: " + item.Prefab);
-        Debug.Log("ItemHolder active: " + itemHolder.gameObject.activeInHierarchy);
-        
         Instantiate(item.Prefab, itemHolder, false);
 
         return true;
@@ -148,5 +136,16 @@ public class Player : MonoBehaviour
             (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed ? 1f : 0f);
         
         return new Vector2(x, y).normalized;
+    }
+    
+    public void TakeDamage(float damage)
+    {
+        _currentHealth -= damage;
+
+        if (_currentHealth <= 0)
+        {
+            OnDeath?.Invoke();
+            _isDead = true;
+        }
     }
 }
