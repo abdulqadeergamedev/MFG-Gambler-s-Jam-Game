@@ -7,7 +7,8 @@ public class StorageStation : MonoBehaviour, IInteractable
     
     public void Interact(Player player)
     {
-        player.Pickup(StoredItems[Random.Range(0, StoredItems.Length)]);
+        Debug.Log("interacted. items: " + StoredItems.Length);
+        Debug.Log("pickuped: " + player.Pickup(StoredItems[Random.Range(0, StoredItems.Length)]));
     }
     
 
