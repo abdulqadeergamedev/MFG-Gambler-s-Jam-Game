@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   Name: Apple
   Icon: {fileID: -377699007, guid: 59cc24f4b9c1f744ba328743df8bcff8, type: 3}
-  Prefab: {fileID: 2385970234848435795, guid: cdfb40d0d12186945981867e789e74ba, type: 3}
-  NextState: {fileID: 11400000, guid: 072902398dbb56e4488f7ed4a95cbb10, type: 2}
-  ProcessType: 1
+  Prefab: {fileID: 4119020734230183353, guid: 1795167d59b46d344b60a1bb3525a73c, type: 3}
+  NextState: {fileID: 0}
+  ProcessType: 0

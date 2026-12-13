@@ -8,8 +8,8 @@ public class pickorder : MonoBehaviour
 
     public int componentnumer = 3;
     public GameObject player;
-    public int ordersmax = 5;
-    public bool allowcustomerorder = false;
+    public int ordersmax = 12;
+    public bool allowcustomerorder = false; 
     public GameObject[] selectedorder;
 
     public int ordernumber = 0;
@@ -22,11 +22,12 @@ public class pickorder : MonoBehaviour
         }
     }
 
-    private void assignorder()
+    private void Assignorder()
     {
         if (player != null && ordernumber < ordersmax)
         {
             GameObject[] selectedOrder = GenerateOrder();
+
 
             if (selectedOrder.Length == 0)
             {

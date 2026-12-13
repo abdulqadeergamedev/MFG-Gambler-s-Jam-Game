@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "New Ingredient", menuName = "Ingredient")]
+[CreateAssetMenu(fileName = "Vanilla", menuName = "Ingredient")]
 public class IngredientSO : ItemSO
 {
     public IngredientSO NextState;

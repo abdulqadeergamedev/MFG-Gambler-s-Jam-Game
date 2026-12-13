@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9bf537188647486dafea79cd6fa2851a, type: 3}
-  m_Name: Red Potion
+  m_Name: Evil Potion
   m_EditorClassIdentifier: Assembly-CSharp::PotionSO
-  Name: Red Potion
-  Icon: {fileID: -8459783712834120414, guid: 68ecc757e746e854a9fafc5bc3fb51c8, type: 3}
-  Prefab: {fileID: 2385970234848435795, guid: eb2c534d37cdfdb4aa10ce7851e38d42, type: 3}
+  Name: Evil Potion
+  Icon: {fileID: -3670924675031685130, guid: 68ecc757e746e854a9fafc5bc3fb51c8, type: 3}
+  Prefab: {fileID: 0}
