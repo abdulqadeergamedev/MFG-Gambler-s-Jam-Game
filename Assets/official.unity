@@ -464,6 +464,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 257df3b1f78c619449f14dd518c19dcd, type: 3}
+    - target: {fileID: 5257397892249111087, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5970096702381739438, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.3
@@ -1779,6 +1783,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 257df3b1f78c619449f14dd518c19dcd, type: 3}
+    - target: {fileID: 5257397892249111087, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5970096702381739438, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.3
@@ -1860,6 +1868,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 257df3b1f78c619449f14dd518c19dcd, type: 3}
+    - target: {fileID: 5257397892249111087, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5970096702381739438, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.3
@@ -2135,6 +2147,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 257df3b1f78c619449f14dd518c19dcd, type: 3}
+    - target: {fileID: 5257397892249111087, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5970096702381739438, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.3
@@ -3027,6 +3043,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 257df3b1f78c619449f14dd518c19dcd, type: 3}
+    - target: {fileID: 5257397892249111087, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5970096702381739438, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.3
@@ -3415,6 +3435,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 257df3b1f78c619449f14dd518c19dcd, type: 3}
+    - target: {fileID: 5257397892249111087, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5970096702381739438, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.3
@@ -3671,6 +3695,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 257df3b1f78c619449f14dd518c19dcd, type: 3}
+    - target: {fileID: 5257397892249111087, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5970096702381739438, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.3
@@ -3828,6 +3856,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: -377699007, guid: 59cc24f4b9c1f744ba328743df8bcff8, type: 3}
+    - target: {fileID: 4439870239531520565, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5044825088352941339, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_Name
       value: Storage (8)
@@ -3836,6 +3868,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 257df3b1f78c619449f14dd518c19dcd, type: 3}
+    - target: {fileID: 5257397892249111087, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5970096702381739438, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.8
@@ -3952,8 +3988,38 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2969856652193666046, guid: 7a4d86a4aa08c804b915ceec42486409, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4018248717242827433}
   m_SourcePrefab: {fileID: 100100000, guid: 7a4d86a4aa08c804b915ceec42486409, type: 3}
+--- !u!1 &4018248717242827432 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2969856652193666046, guid: 7a4d86a4aa08c804b915ceec42486409, type: 3}
+  m_PrefabInstance: {fileID: 4018248717242827431}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &4018248717242827433
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4018248717242827432}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e436b97f606434c49a33e5a91f30fbdf, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &9209053651382631823
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3978,6 +4044,10 @@ PrefabInstance:
       propertyPath: m_Sprite
       value: 
       objectReference: {fileID: 21300000, guid: 257df3b1f78c619449f14dd518c19dcd, type: 3}
+    - target: {fileID: 5257397892249111087, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7428286931884690035, guid: e10ff7f70dc1b8d458325b1690a04138, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

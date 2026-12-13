@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1de8c17de013af7429fc0f473e7e954f, type: 3}
-  m_Name: sliced eyeball
+  m_Name: Sliced Eyeball
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   Name: 
   Icon: {fileID: 21300000, guid: 5bc0fb709130f154493cafacb951f578, type: 3}

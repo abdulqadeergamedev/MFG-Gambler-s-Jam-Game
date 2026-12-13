@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1de8c17de013af7429fc0f473e7e954f, type: 3}
-  m_Name: sliced ginger
+  m_Name: Mandrake
   m_EditorClassIdentifier: Assembly-CSharp::IngredientSO
   Name: 
-  Icon: {fileID: 21300000, guid: 658b6a0a40766d64db9243441878fa29, type: 3}
-  Prefab: {fileID: 158355016719833755, guid: 85f84719fc7f7424d9a6b1af4b792a75, type: 3}
-  NextState: {fileID: 0}
-  ProcessType: 0
+  Icon: {fileID: 21300000, guid: 6af7d662664fcf647aa2630750a73bc6, type: 3}
+  Prefab: {fileID: 1647445588942083166, guid: aba12845ff02b674a870f58662f44081, type: 3}
+  NextStateProcess: 1
+  NextState: {fileID: 11400000, guid: a4f96ad25c69a0145a7593f6f93d8af8, type: 2}
