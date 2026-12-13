@@ -104,11 +104,18 @@ public class Player : MonoBehaviour
 
     public bool Pickup(ItemSO item)
     {
+        Debug.Log("Already holding: " + HoldingItem);
+        Debug.Log("Item received: " + item);
+
         if (HoldingItem != null || item == null) return false;
-        
+
         HoldingItem = item;
-        Instantiate(item.Prefab, itemHolder, false);
+
+        Debug.Log("Prefab: " + item.Prefab);
+        Debug.Log("ItemHolder active: " + itemHolder.gameObject.activeInHierarchy);
         
+        Instantiate(item.Prefab, itemHolder, false);
+
         return true;
     }
 
