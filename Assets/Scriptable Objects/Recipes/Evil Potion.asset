@@ -15,4 +15,4 @@ MonoBehaviour:
   RequiredIngredients:
   - {fileID: 11400000, guid: d86ada7eb13705a46a40d90ead120069, type: 2}
   - {fileID: 11400000, guid: a112405d41b1f0548817a18dcb2ba27f, type: 2}
-  ResultPotion: {fileID: 0}
+  ResultPotion: {fileID: 11400000, guid: 74e03e20ce8e864468894284f1646d05, type: 2}

@@ -102,7 +102,8 @@ public class Player : MonoBehaviour
 
         HoldingItem = item;
 
-        Instantiate(item.Prefab, itemHolder, false);
+        GameObject spawnedItem = Instantiate(item.Prefab, itemHolder, false);
+        spawnedItem.transform.localPosition = Vector3.zero;
 
         return true;
     }
@@ -117,6 +118,19 @@ public class Player : MonoBehaviour
         if (itemHolder.childCount > 0) Destroy(itemHolder.GetChild(0).gameObject);
         HoldingItem = null;
         
+        return true;
+    }
+
+    public bool Drop(out ItemSO item)
+    {
+        item = null;
+
+        if (HoldingItem == null) return false;
+
+        item = HoldingItem;
+        if (itemHolder.childCount > 0) Destroy(itemHolder.GetChild(0).gameObject);
+        HoldingItem = null;
+
         return true;
     }
 

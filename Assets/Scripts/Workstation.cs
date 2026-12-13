@@ -1,15 +1,24 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Workstation : MonoBehaviour, IInteractable
 {
     [Header("References")]
     [SerializeField] private Transform itemHolder;
     [SerializeField] private List<PotionRecipeSO> availableRecipes = new List<PotionRecipeSO>();
+    [SerializeField] private CauldronIngredientDisplay cauldronDisplay;
 
     [Header("Station Config")]
     public WorkStationType Type;
     public float ProcessDuration = 2f;
+
+    [Header("Audio")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip chopClip;
+
+    [Header("Feedback")]
+    public UnityEvent<string> OnInvalidAction;
 
     // Holds a single item on normal stations, OR the finished brewed potion on a Cauldron
     public ItemSO CurrentItem { get; private set; }
@@ -23,13 +32,13 @@ public class Workstation : MonoBehaviour, IInteractable
         Type != WorkStationType.Cauldron &&
         CurrentItem is IngredientSO ingredient &&
         ingredient.NextState != null &&
-        ingredient.ProcessType == Type;
+        ingredient.NextStateProcess == Type;
 
     public void Interact(Player player)
     {
         if (player == null) return;
 
-        // if a finished item/ingredient is sitting ready to be picked up, give it to the player
+        // If a finished item/ingredient is sitting ready to be picked up, give it to the player
         if (CurrentItem != null)
         {
             if (player.Pickup(CurrentItem))
@@ -39,7 +48,22 @@ public class Workstation : MonoBehaviour, IInteractable
             return;
         }
 
-        // otherwise, try to take an item from the player
+        // Make sure the player is actually holding something
+        if (player.HoldingItem == null) return;
+
+        // Block non-choppable items from being placed on a ChoppingBoard
+        if (Type == WorkStationType.ChoppingBoard)
+        {
+            if (player.HoldingItem is not IngredientSO ingredient ||
+                ingredient.NextStateProcess != WorkStationType.ChoppingBoard ||
+                ingredient.NextState == null)
+            {
+                ShowError("This ingredient can't be chopped!");
+                return;
+            }
+        }
+
+        // Otherwise, try to take an item from the player
         if (!player.Drop(this, out ItemSO droppedItem) || droppedItem == null) return;
 
         if (Type == WorkStationType.Cauldron)
@@ -52,6 +76,12 @@ public class Workstation : MonoBehaviour, IInteractable
         }
     }
 
+    private void ShowError(string message)
+    {
+        Debug.LogWarning(message);
+        OnInvalidAction?.Invoke(message);
+    }
+
     private void HandleSingleSlotInput(ItemSO item, Player player)
     {
         if (item is not IngredientSO ingredient) return;
@@ -61,12 +91,13 @@ public class Workstation : MonoBehaviour, IInteractable
         if (CanProcessSingleItem)
         {
             _timer = ProcessDuration;
+            StartChoppingAudio();
         }
     }
 
     private void HandleCauldronInput(ItemSO item, Player player)
     {
-        // don't accept new ingredients while a brew timer is already running
+        // Don't accept new ingredients while a brew timer is already running
         if (_timer > 0f)
         {
             player.Pickup(item);
@@ -81,13 +112,32 @@ public class Workstation : MonoBehaviour, IInteractable
 
         _cauldronIngredients.Add(ingredient);
 
-        // check if current ingredients match a recipe
+        // Update the ingredient display
+        if (cauldronDisplay != null)
+            cauldronDisplay.RefreshDisplay();
+
+        // Check if current ingredients match a recipe
         PotionRecipeSO matchedRecipe = FindMatchingRecipe(_cauldronIngredients);
         if (matchedRecipe != null)
         {
             _activeRecipe = matchedRecipe;
             _timer = ProcessDuration;
         }
+    }
+
+    public string GetCauldronIngredientsText()
+    {
+        if (_cauldronIngredients.Count == 0)
+            return "Cauldron is empty";
+
+        string result = "Ingredients:\n";
+
+        foreach (IngredientSO ingredient in _cauldronIngredients)
+        {
+            result += "• " + ingredient.name + "\n";
+        }
+
+        return result;
     }
 
     private PotionRecipeSO FindMatchingRecipe(List<IngredientSO> currentIngredients)
@@ -97,7 +147,7 @@ public class Workstation : MonoBehaviour, IInteractable
             if (recipe == null || recipe.RequiredIngredients == null) continue;
             if (recipe.RequiredIngredients.Count != currentIngredients.Count) continue;
 
-            // copy list so we can match ingredients regardless of drop order
+            // Copy list so we can match ingredients regardless of drop order
             List<IngredientSO> remaining = new List<IngredientSO>(recipe.RequiredIngredients);
             bool allMatched = true;
 
@@ -131,11 +181,18 @@ public class Workstation : MonoBehaviour, IInteractable
 
     private void CompleteProcess()
     {
+        StopChoppingAudio();
+
         if (Type == WorkStationType.Cauldron)
         {
             if (_activeRecipe != null && _activeRecipe.ResultPotion != null)
             {
                 _cauldronIngredients.Clear();
+
+                // Refresh display after brewing
+                if (cauldronDisplay != null)
+                    cauldronDisplay.RefreshDisplay();
+
                 SetDisplayedItem(_activeRecipe.ResultPotion);
                 _activeRecipe = null;
             }
@@ -148,6 +205,23 @@ public class Workstation : MonoBehaviour, IInteractable
         }
     }
 
+    private void StartChoppingAudio()
+    {
+        if (Type != WorkStationType.ChoppingBoard || sfxSource == null || chopClip == null) return;
+
+        sfxSource.clip = chopClip;
+        sfxSource.loop = true;
+        sfxSource.Play();
+    }
+
+    private void StopChoppingAudio()
+    {
+        if (sfxSource != null && sfxSource.isPlaying)
+        {
+            sfxSource.Stop();
+        }
+    }
+
     private void SetDisplayedItem(ItemSO item)
     {
         ClearVisualsOnly();
@@ -155,7 +229,8 @@ public class Workstation : MonoBehaviour, IInteractable
 
         if (item != null && item.Prefab != null && itemHolder != null)
         {
-            Instantiate(item.Prefab, itemHolder, false);
+            GameObject spawnedItem = Instantiate(item.Prefab, itemHolder, false);
+            spawnedItem.transform.localPosition = Vector3.zero;
         }
     }
 

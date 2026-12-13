@@ -15,5 +15,5 @@ MonoBehaviour:
   Name: Eyeball
   Icon: {fileID: 21300000, guid: 39a886819b47f7240a3954f400b2aac3, type: 3}
   Prefab: {fileID: 7370827800500290805, guid: 6e2070a3c65c3a34e9757a2c96961631, type: 3}
-  NextState: {fileID: 0}
-  ProcessType: 0
+  NextStateProcess: 1
+  NextState: {fileID: 11400000, guid: 44c2e32d2c60ef54283906d5dd693c6c, type: 2}

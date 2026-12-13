@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Love Potion
   m_EditorClassIdentifier: Assembly-CSharp::PotionSO
   Name: Love Potion
-  Icon: {fileID: -8459783712834120414, guid: 68ecc757e746e854a9fafc5bc3fb51c8, type: 3}
-  Prefab: {fileID: 2385970234848435795, guid: eb2c534d37cdfdb4aa10ce7851e38d42, type: 3}
+  Icon: {fileID: 21300000, guid: 68eecd5a58ce7ae4593c602269af06b6, type: 3}
+  Prefab: {fileID: 5245942472805756512, guid: ab0e8d4f2e6f12e4bb1be10101df592f, type: 3}
