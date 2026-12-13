@@ -18,7 +18,7 @@ public class pickorder : MonoBehaviour
     {
         if (allowcustomerorder == true)
         {
-            assignorder();
+            Assignorder();
         }
     }
 

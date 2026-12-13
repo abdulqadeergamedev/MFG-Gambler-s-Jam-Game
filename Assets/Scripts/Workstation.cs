@@ -23,7 +23,7 @@ public class Workstation : MonoBehaviour, IInteractable
         Type != WorkStationType.Cauldron &&
         CurrentItem is IngredientSO ingredient &&
         ingredient.NextState != null &&
-        ingredient.ProcessType == Type;
+        ingredient.NextStateProcess == Type;
 
     public void Interact(Player player)
     {
