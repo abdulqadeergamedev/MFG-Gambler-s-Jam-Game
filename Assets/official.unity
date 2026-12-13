@@ -2563,13 +2563,8 @@ Camera:
   near clip plane: 0.3
   far clip plane: 15
   field of view: 60
-<<<<<<< HEAD
   orthographic: 1
   orthographic size: 1.8
-=======
-  orthographic: 0
-  orthographic size: 4
->>>>>>> 26b6e91f43b88977005052aeb29004c401114f3f
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -2594,11 +2589,7 @@ Transform:
   m_GameObject: {fileID: 2070940893}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-<<<<<<< HEAD
   m_LocalPosition: {x: 0.29683995, y: 0.0000027418137, z: -10}
-=======
-  m_LocalPosition: {x: 0, y: 0, z: -10}
->>>>>>> 26b6e91f43b88977005052aeb29004c401114f3f
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
