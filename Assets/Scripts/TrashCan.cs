@@ -6,11 +6,16 @@ public class TrashCan : MonoBehaviour, IInteractable
     {
         if (player == null || player.HoldingItem == null) return;
 
-        // Take the item from the player and discard it (don't store it anywhere)
+        // discard and don't store item
         if (player.Drop(out ItemSO discardedItem))
         {
-            // Optional: add a sound effect or particle burst here later
+            // maybe add sound later?
             Debug.Log($"Threw away {discardedItem.name}");
         }
+    }
+
+    public string GetInteractPrompt(Player player)
+    {
+        return "Press E to throw away item";
     }
 }

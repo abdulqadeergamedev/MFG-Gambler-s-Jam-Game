@@ -6,4 +6,5 @@ public class ItemSO : ScriptableObject
         public string Name;
         public Sprite Icon;
         public GameObject Prefab;
+        public int itemID;
 }

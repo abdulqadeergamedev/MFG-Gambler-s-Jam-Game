@@ -23,21 +23,22 @@ public class scorereview : MonoBehaviour
         }
     }
     
-    public void RecieveOrder()
+public void RecieveOrder()
 {
-    if(cookedorder != null && orderIssuer != null && orderIssuer.selectedorder != null)
+    if (cookedorder != null && orderIssuer != null && orderIssuer.selectedorder != null && orderIssuer.selectedorder.RequiredIngredients != null)
     {
-        if(cookedorder.OrderComponents.Length == orderIssuer.selectedorder.Length)
+        var required = orderIssuer.selectedorder.RequiredIngredients;
+
+        if (cookedorder.OrderComponents.Length == required.Count)
         {
             int i = 0;
             while (i < cookedorder.OrderComponents.Length)
             {
+                Ingredient cookedIngredient = cookedorder.OrderComponents[i].GetComponent<Ingredient>();
                 
-             int cookedID = cookedorder.OrderComponents[i].GetComponent<Ingredient>().ingredientID;
-             int orderID = orderIssuer.selectedorder[i].GetComponent<Ingredient>().ingredientID;
-                   
-                    if(cookedID == orderID)
-                    {
+                // compare the cooked ingredient against the required IngredientSO - alyah, quinnzi your code had compilation issues
+                if (cookedIngredient != null && cookedIngredient.ingredientID == required[i].itemID)
+                {
                     Debug.Log("Order matches the expected criteria.");
                     ReviewScore(1);
                 }

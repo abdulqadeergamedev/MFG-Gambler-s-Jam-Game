@@ -16,6 +16,7 @@ public class Workstation : MonoBehaviour, IInteractable
     [Header("Audio")]
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioClip chopClip;
+    [SerializeField] private AudioClip bubblesClip;
 
     [Header("Feedback")]
     public UnityEvent<string> OnInvalidAction;
@@ -38,14 +39,37 @@ public class Workstation : MonoBehaviour, IInteractable
 
         if (CurrentItem != null)
         {
-            if (player.Pickup(CurrentItem))
+            ItemSO pickedUp = CurrentItem;
+            if (player.Pickup(pickedUp))
             {
                 ClearDisplayedItem();
+
+                if (KABOOMMM.Instance != null)
+                    KABOOMMM.Instance.CheckPickedUpItem(pickedUp);
             }
             return;
         }
 
-        if (player.HoldingItem == null) return;
+        if (player.HoldingItem == null)
+        {
+            // removing ingredients to throw into trash can
+            if (Type == WorkStationType.Cauldron && _timer <= 0f && _cauldronIngredients.Count > 0)
+            {
+                int lastIndex = _cauldronIngredients.Count - 1;
+                IngredientSO lastIngredient = _cauldronIngredients[lastIndex];
+
+                if (player.Pickup(lastIngredient))
+                {
+                    _cauldronIngredients.RemoveAt(lastIndex);
+                    if (_cauldronIngredients.Count == 0)
+                        StopAudio();
+
+                    if (cauldronDisplay != null)
+                        cauldronDisplay.RefreshDisplay();
+                }
+            }
+            return;
+        }
 
         if (Type == WorkStationType.ChoppingBoard)
         {
@@ -104,6 +128,8 @@ public class Workstation : MonoBehaviour, IInteractable
         }
 
         _cauldronIngredients.Add(ingredient);
+        // bubbling soundsss
+        StartBubblingAudio();
 
         if (cauldronDisplay != null)
             cauldronDisplay.RefreshDisplay();
@@ -171,7 +197,7 @@ public class Workstation : MonoBehaviour, IInteractable
 
     private void CompleteProcess()
     {
-        StopChoppingAudio();
+        StopAudio();
 
         if (Type == WorkStationType.Cauldron)
         {
@@ -194,6 +220,17 @@ public class Workstation : MonoBehaviour, IInteractable
         }
     }
 
+    public string GetInteractPrompt(Player player)
+    {
+        if (Type == WorkStationType.Cauldron)
+            return GetCauldronIngredientsText();
+
+        if (CurrentItem == null && (player == null || player.HoldingItem == null))
+            return "Get an ingredient first!";
+
+        return "Press E to interact";
+    }
+
     private void StartChoppingAudio()
     {
         if (Type != WorkStationType.ChoppingBoard || sfxSource == null || chopClip == null) return;
@@ -203,7 +240,17 @@ public class Workstation : MonoBehaviour, IInteractable
         sfxSource.Play();
     }
 
-    private void StopChoppingAudio()
+    private void StartBubblingAudio()
+    {
+        if (Type != WorkStationType.Cauldron || sfxSource == null || bubblesClip == null) return;
+        if (sfxSource.isPlaying && sfxSource.clip == bubblesClip) return;
+
+        sfxSource.clip = bubblesClip;
+        sfxSource.loop = true;
+        sfxSource.Play();
+    }
+
+    private void StopAudio()
     {
         if (sfxSource != null && sfxSource.isPlaying)
         {
